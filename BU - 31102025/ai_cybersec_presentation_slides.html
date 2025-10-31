@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI & Cybersecurity: A Security Architect's Perspective</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1a1a1a;
+            color: #fff;
+            overflow: hidden;
+        }
+
+        .presentation-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .slide {
+            display: none;
+            width: 100%;
+            height: 100%;
+            padding: 50px 70px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            overflow-y: auto;
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .slide h1 {
+            font-size: 3em;
+            margin-bottom: 25px;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .slide h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            color: #fff;
+            border-bottom: 3px solid rgba(255,255,255,0.3);
+            padding-bottom: 12px;
+        }
+
+        .slide h3 {
+            font-size: 2.0em;
+            margin: 15px 0 10px 0;
+            color: #ffd700;
+        }
+
+        .slide p, .slide li {
+            font-size: 1.5em;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .slide ul {
+            list-style: none;
+            margin-left: 20px;
+        }
+
+        .slide ul li:before {
+            content: "▸ ";
+            color: #ffd700;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .content-box {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 15px 0;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-top: 15px;
+        }
+
+        .controls {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+        }
+
+        .controls button {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 12px 25px;
+            font-size: 1em;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .controls button:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+        }
+
+        .slide-counter {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-size: 1.1em;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .title-slide {
+            justify-content: center !important;
+            align-items: center;
+            text-align: center;
+        }
+
+        .title-slide h1 {
+            font-size: 3.5em;
+            margin-bottom: 15px;
+        }
+
+        .title-slide .subtitle {
+            font-size: 1.5em;
+            margin-top: 15px;
+            opacity: 0.95;
+        }
+
+        .highlight {
+            color: #ffd700;
+            font-weight: bold;
+        }
+
+        .emphasis-box {
+            background: rgba(255, 215, 0, 0.2);
+            border-left: 5px solid #ffd700;
+            padding: 18px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .quote-box {
+            background: rgba(255,255,255,0.15);
+            border-left: 4px solid #ffd700;
+            padding: 20px;
+            margin: 15px 0;
+            font-style: italic;
+            font-size: 1.2em;
+        }
+
+        .checkmark {
+            color: #4ade80;
+            font-weight: bold;
+        }
+
+        .xmark {
+            color: #f87171;
+            font-weight: bold;
+        }
+
+        .small-text {
+            font-size: 0.80em;
+        }
+
+        @media print {
+            .slide {
+                page-break-after: always;
+                display: block !important;
+            }
+            .controls, .slide-counter {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- Slide 1: Title -->
+        <div class="slide active title-slide">
+            <h1>AI & Cybersecurity:<br>A Security Architect's Perspective</h1>
+            <h2 style="font-size: 1.8em; border: none;">Cloud Security and Identity Management in the Age of AI</h2>
+            <div class="subtitle">
+                <p style="margin-top: 40px;">Luis Lopez</p>
+                <p>Security Architect</p>
+                <p>October 31, 2025</p>
+            </div>
+        </div>
+
+        <!-- Slide 2: Opening Context -->
+        <div class="slide">
+            <h2>My Work with AI in Cybersecurity</h2>
+            <div class="content-box">
+                <h3>My Background</h3>
+                <ul>
+                    <li>Security Architect: Cloud Security & Identity and Access Management (IAM)</li>
+                    <li>Designing secure systems for large-scale government and private sector infrastructure</li>
+                    <li>QotD: How to efficiently manage thousands of identities across multiple cloud environments?</li>
+                </ul>
+            </div>
+            <div class="two-column">
+                <div class="content-box">
+                    <h3>The Promise</h3>
+                    <ul>
+                        <li>Intelligent deployment of cloud infrastructure</li>
+                        <li>Continuous monitoring and evaluation of access request patterns</li>
+                        <li>Automated Access reviews</li>
+                        <li>Architecture documentation generation</li>
+                    </ul>
+                </div>
+                <div class="content-box">
+                    <h3>The Challenge</h3>
+                    <ul>
+                        <li>Adversaries use same AI tools at scale</li>
+                        <li>AI-generated code introduces new vulnerabilities</li>
+                        <li>Balancing automation with human judgment</li>
+                        <li>Diagram generation far from usable</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: AI Evolution - Transformation -->
+        <div class="slide">
+            <h2>AI & Cybersecurity Evolution — Transforming Defense</h2>
+            <div class="content-box">
+                <div>
+                    <h3>1. Intelligent Identity Management</h3>
+                    <ul>
+                        <li>Continuous user access patterns analysis - Detects impossible travel (Toronto 9am → Tokyo 9:05am)</li>
+                        <li>Quarterly reviews → real-time monitoring</li>
+                    </ul>
+                    <h3>2. Predictive Risk Management</h3>
+                    <ul>
+                        <li>Auto-identifies over-privileged accounts</li>
+                        <li>AI suggests optimal least-privilege policies</li>
+                    </ul>
+                    <h3>3. Operational Transformation</h3>
+                    <ul>
+                        <li>Handles volume/velocity humans cannot</li>
+                        <li>Frees teams for strategic thinking</li>
+                    </ul>
+                    <h3>4. Revolutionary Code Security</h3>
+                    <ul>
+                        <li>AI-native SAST guided by competent humans is able to ingest source code and analyze it for vulnerabilities, malicious code and bugs</li>
+                        <li>Found 20-year-old vulnerability in curl (billions of users)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Emerging Threats -->
+        <div class="slide">
+            <h2>How Attackers Weaponize AI (The Reality Check)</h2>
+            <div class="content-box">
+                <div>
+                    <h3>1. Industrial-Scale Exploitation</h3>
+                    <ul>
+                        <li>AI scans for misconfigurations at unprecedented scale</li>
+                        <li>Adaptative strategy for defensive responses</li>
+                    </ul>
+                    <h3>2. Next-Level Social Engineering</h3>
+                    <ul>
+                        <li>Voice cloning indistinguishable from humans</li>
+                        <li>Deepfakes bypass facial recognition</li>
+                    </ul>
+                    <h3>3. The AI Code Security Gap</h3>
+                    <ul>
+                        <li><span class="highlight">~40%</span> of AI-generated code has vulnerabilities</li>
+                        <li>AI suggests outdated cryptography, vulnerable libraries</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>4. "Slopsquatting" Attack</h3>
+                    <ul>
+                        <li>AI "hallucinates" packages (<span class="highlight">19.7% rate</span>)</li>
+                        <li>Attackers publish malicious packages with AI names</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: The Fundamental Truth -->
+        <div class="slide">
+            <h2>The Fundamental Truth About AI</h2>
+            <div class="content-box">
+                <h3>AI Doesn't Think — It Mimics</h3>
+                <p><strong>The Chinese Room Problem (John Searle, 1980):</strong></p>
+                <ul>
+                    <li>Person in room receives Chinese questions, uses rulebook to answer. To outsiders: appears fluent. Reality: zero comprehension</li>
+                    <li><span class="highlight">AI parallel:</span> Pattern matching at massive scale ≠ understanding</li>
+                </ul>
+            </div>
+            <div class="content-box">
+                    <h3>What This Means</h3>
+                    <ul>
+                        <li>Syntactic processing without semantic comprehension</li>
+                        <li>Cannot reason about security implications</li>
+                    </ul>
+            </div>
+            <div class="emphasis-box">
+                <p><strong>Security Implications:</strong> AI-generated code may look secure but could contain hidden logic flaws.</p>
+                <p style="margin-top: 12px;"><span class="highlight">Bottom line:</span> Blind trust in AI outputs = security vulnerability</p>
+            </div>
+        </div>
+
+        <!-- Slide 6: Key Lessons -->
+        <div class="slide">
+            <h2>Key Lessons Learned from These Threats</h2>
+            <div class="content-box">
+                <h3>1. Identity is the Prime Target</h3>
+                    <ul>
+                        <li>Credentials more valuable than zero-days</li>
+                        <li>Enforce adaptative MFA</li>
+                        <li>Use Canary identities as deceptive defense.</li>
+                    </ul>                
+                <h3>2. Configuration > Code Vulnerabilities</h3>
+                    <ul>
+                        <li>Code gets patched; misconfigurations persist.</li>
+                        <li>AI exploits complexity faster than humans audit.</li>
+                    </ul>                
+                <h3>3. When using AI code assistants</h3>
+                    <ul>
+                        <li>Write clear precise prompts that specify security requirements.</li>
+                        <li>Always run SAST/DAST on generated code.</li>
+                        <li>Maintain SBOMs (Software Bill of Materials).</li>
+                    </ul>
+            </div>
+        </div>
+
+        <!-- Slide 7: Ethics -->
+        <div class="slide">
+            <h2>Responsibilities & Ethics — Using AI Responsibly</h2>
+            <div class="content-box">
+                <div>
+                    <h3>1. Data Privacy & Protection</h3>
+                    <ul>
+                        <li><strong>Challenge:</strong> AI tools process PII (Personally Identifiable Information) from users</li>
+                        <li><strong>Principle:</strong> Exercise data sovereignty</li>
+                        <li><strong>Question:</strong> Where is the data stored?</li>
+                    </ul>
+                    <h3>2. Transparency & Explainability</h3>
+                    <ul>
+                        <li><span class="xmark">Bad:</span> "Access denied: Risk score 95"</li>
+                        <li><span class="checkmark">Good:</span> "Access denied: Login from new country without travel notification"</li>
+                        <li>Users deserve to understand decisions</li>
+                    </ul>
+                    <h3>3. Human Oversight</h3>
+                    <ul>
+                        <li>AI recommends, humans decide = Accountability </li>
+                        <li>Build in oversight and appeals</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="emphasis-box">
+                <p>"If an AI makes a security decision that impacts people, a human should be able to review and override it."</p>
+            </div>
+        </div>
+
+        <!-- Slide 8: Conclusion -->
+        <div class="slide">
+            <h2>Key Takeaways</h2>
+            <div class="content-box">
+                <h3>Main Messages</h3>
+                <p><span class="highlight">1.</span> AI is a double-edged sword — powerful for both defense and attack</p>
+                <p><span class="highlight">2.</span> Identity and configuration are the new battlegrounds</p>
+                <p><span class="highlight">3.</span> Humans remain essential for context, ethics, and judgment</p>
+                <p><span class="highlight">4.</span> Ethics and responsibility must be built in from the start</p>
+                <p><span class="highlight">5.</span> Verification is critical — AI lacks true understanding</p>
+            </div>
+            <div class="emphasis-box">
+                <h3>The Reality Check</h3>
+                <p>AI doesn't think—it pattern matches at massive scale. AI-generated code isn't perfect, has security vulnerabilities. Current AI won't reach true intelligence (AGI) anytime soon.</p>
+            </div>
+        </div>
+
+        <!-- Slide 9: Call to Action -->
+        <div class="slide">
+            <h2>Call to Action — Shaping the Future</h2>
+            <div class="content-box">
+                <h3>Think Critically</h3>
+                <ul>
+                    <li>Question AI security claims and demand transparency and evidence</li>
+                    <li>Understand limitations deeply, not just capabilities</li>
+                </ul>
+            </div>
+            <div class="content-box">
+                <h3>Act Responsibly</h3>
+                <ul>
+                    <li>Advocate for privacy, fairness, and explainability</li>
+                    <li>Be the thoughtful human in the loop making principled decisions</li>
+                </ul>
+            </div>
+            <div class="content-box">
+                <h3>Learn Continuously & Take Ownership</h3>
+                <ul>
+                    <li>This field evolves daily—yesterday's best practices may be today's vulnerabilities</li>
+                    <li>You'll shape how AI is used in security</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 10: Final Thought -->
+        <div class="slide title-slide">
+            <h1>Thank You</h1>
+            <br>
+            <div class="subtitle">
+                <p style="margin-top: 40px; font-size: 1.3em;">I'm optimistic about the future because of people like you.<br>We face real threats, but we also have unprecedented opportunities.</p>
+            </div>
+            <div class="emphasis-box">
+                <h3>Transparency fact</h3>
+                <p>Presentation generated by AI tool (claude.ai) under the supervision of a responsible human ;)</p>
+            </div>
+            <div>
+                <p style="margin-top: 50px; font-size: 2.0em; font-weight: bold;">Questions?</p>
+            </div>
+        </div>
+
+        <!-- Slide 11: References -->
+        <div class="slide">
+            <h2>References</h2>
+            <div class="content-box">
+                <p><span class="highlight">OpenSSF Security-Focused Guide for AI Code Assistants</span></p>
+                <p class="small-text">Comprehensive security guidance for AI coding tools, vulnerability statistics<br>
+                <a href="https://best.openssf.org/Security-Focused-Guide-for-AI-Code-Assistant-Instructions" style="color: #ffd700;">https://best.openssf.org/Security-Focused-Guide-for-AI-Code-Assistant-Instructions</a></p>
+
+                <p><span class="highlight">The Register: "AI has no intelligence at all"</span></p>
+                <p class="small-text">Chinese Room argument, AI limitations, voice cloning studies<br>
+                <a href="https://www.theregister.com/2025/10/27/ai_intelligence_opinion/" style="color: #ffd700;">https://www.theregister.com/2025/10/27/ai_intelligence_opinion/</a></p>
+
+                <p><span class="highlight">40% percent of AI-generated code has vulnerabilities</span></p>
+                <p class="small-text">Security Weaknesses of Copilot-Generated Code in GitHub Projects: An Empirical Study<br>
+                <a href="https://www.theregister.com/2025/10/27/ai_intelligence_opinion/" style="color: #ffd700;">https://arxiv.org/abs/2310.02059</a></p>
+
+                <p><span class="highlight">Joshua Rogers: Hacking with AI SASTs</span></p>
+                <p class="small-text">Comprehensive review of AI-native security tools, real vulnerability findings<br>
+                <a href="https://joshua.hu/llm-engineer-review-sast-security-ai-tools-pentesters" style="color: #ffd700;">https://joshua.hu/llm-engineer-review-sast-security-ai-tools-pentesters</a></p>
+
+                <p><span class="highlight">AI Avatar Of Dead Victim ‘Moves’ Judge In Bizarre Techno Twist</span></p>
+                <p class="small-text">From the dystopian-science-fiction department<br>
+                <a href="https://joshua.hu/llm-engineer-review-sast-security-ai-tools-pentesters" style="color: #ffd700;">https://www.youtube.com/watch?v=9cRA6Pkr6p0</a></p>
+            </div>
+        </div>
+        <!-- Slide 12: References -->
+        <div class="slide">
+            <h2>Additional Essential Resources</h2>
+            <div class="content-box">
+                
+                <p><span class="highlight">OWASP Top 10</span> — Web application security risks<br>
+                <a href="https://owasp.org/www-project-top-ten/" style="color: #ffd700; font-size: 0.95em;">https://owasp.org/www-project-top-ten/</a></p>
+
+                <p style="margin-top: 12px;"><span class="highlight">OWASP ASVS</span> — Application Security Verification Standard<br>
+                <a href="https://owasp.org/www-project-application-security-verification-standard/" style="color: #ffd700; font-size: 0.95em;">https://owasp.org/www-project-application-security-verification-standard/</a></p>
+
+                <p style="margin-top: 12px;"><span class="highlight">ANSSI/BSI AI Coding Assistants</span> — Security guidance document<br>
+                <a href="https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/KI/ANSSI_BSI_AI_Coding_Assistants.pdf" style="color: #ffd700; font-size: 0.95em;">https://www.bsi.bund.de/.../ANSSI_BSI_AI_Coding_Assistants.pdf</a></p>
+
+                <p style="margin-top: 12px;"><span class="highlight">Daniel Stenberg (curl creator) Mastodon Post</span><br>
+                <a href="https://mastodon.social/@bagder/115241241075258997" style="color: #ffd700; font-size: 0.95em;">https://mastodon.social/@bagder/115241241075258997</a></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide-counter">
+        <span id="current-slide">1</span> / <span id="total-slides">12</span>
+    </div>
+
+    <div class="controls">
+        <button onclick="previousSlide()">← Previous</button>
+        <button onclick="nextSlide()">Next →</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        document.getElementById('total-slides').textContent = totalSlides;
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            document.getElementById('current-slide').textContent = currentSlide + 1;
+        }
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        function previousSlide() {
+            showSlide(currentSlide - 1);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                previousSlide();
+            } else if (e.key === 'Home') {
+                e.preventDefault();
+                showSlide(0);
+            } else if (e.key === 'End') {
+                e.preventDefault();
+                showSlide(totalSlides - 1);
+            }
+        });
+
+        // Touch support for mobile
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            if (touchEndX < touchStartX - 50) nextSlide();
+            if (touchEndX > touchStartX + 50) previousSlide();
+        }
+    </script>
+</body>
+</html>
